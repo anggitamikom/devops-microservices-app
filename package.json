@@ -1,0 +1,21 @@
+{
+  "name": "devops-microservices-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "test": "echo \"Error: no test specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anggitamikom/devops-microservices-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/anggitamikom/devops-microservices-app/issues"
+  },
+  "homepage": "https://github.com/anggitamikom/devops-microservices-app#readme"
+}
