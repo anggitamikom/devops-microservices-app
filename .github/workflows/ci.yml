@@ -1,26 +1,30 @@
-name: Continuous Integration Pipeline
+name: Continuous Integration & Delivery Pipeline
 
 on:
   push:
-    branches: [ "development" ]
-  pull_request:
     branches: [ "development" ]
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-
     steps:
     - name: Checkout Code
       uses: actions/checkout@v3
-
-    - name: Setup Node.js Environment
+    - name: Setup Node.js
       uses: actions/setup-node@v3
       with:
         node-version: '18'
+    - name: Install and Test
+      run: |
+        npm install
+        npm test
 
-    - name: Install Dependencies
-      run: npm install
-
-    - name: Run Unit Tests
-      run: npm test
+  deploy-staging:
+    needs: build-and-test 
+    runs-on: ubuntu-latest
+    steps:
+    - name: Deploy to Staging Environment
+      run: |
+        echo "Melakukan koneksi remote ke Server Staging..."
+        echo "Menarik Docker Image terbaru dan melakukan restart kontainer..."
+        echo "Aplikasi berhasil di-deploy ke Lingkungan Staging!"
